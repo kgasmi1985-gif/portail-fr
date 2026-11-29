@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#10243a">
+  <title>PORTAIL FR</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c1a29;
+      --panel: #14283d;
+      --panel2: #1b3550;
+      --text: #f4f7fb;
+      --muted: #b5c3d1;
+      --accent: #ffd166;
+      --line: #38516a;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      overflow: hidden;
+    }
+    .app {
+      width: 100%;
+      height: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+    header {
+      flex: 0 0 43px;
+      padding: 6px 10px 5px;
+      background: var(--panel);
+      border-bottom: 2px solid var(--accent);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 19px;
+      letter-spacing: .6px;
+    }
+    header p {
+      margin: 1px 0 0;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 12px;
+    }
+    .intro {
+      flex: 0 0 auto;
+      padding: 7px 10px 5px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 14px;
+    }
+    nav {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 0 7px 5px;
+      scrollbar-width: thin;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      min-height: 32px;
+      margin: 3px 0;
+      padding: 4px 7px;
+      color: var(--text);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      text-decoration: none;
+      outline: none;
+    }
+    .item .num {
+      flex: 0 0 24px;
+      width: 24px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 8px;
+      color: #14283d;
+      background: var(--accent);
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 12px;
+    }
+    .item .label { font-weight: bold; font-size: 13px; }
+    .item .detail {
+      display: block;
+      margin-top: 1px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: normal;
+    }
+    .item:focus, .item:focus-visible, .item.selected {
+      background: var(--panel2);
+      border: 2px solid var(--accent);
+      padding: 3px 6px;
+    }
+    footer {
+      flex: 0 0 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 9px;
+      background: #081421;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .key { color: var(--accent); font-weight: bold; }
+    #help {
+      position: absolute;
+      inset: 43px 8px 32px;
+      display: none;
+      padding: 12px;
+      overflow: auto;
+      background: #14283d;
+      border: 2px solid var(--accent);
+      border-radius: 7px;
+      box-shadow: 0 4px 18px rgba(0,0,0,.5);
+      z-index: 5;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    #help h2 { margin: 0 0 8px; color: var(--accent); font-size: 16px; }
+    #help p { margin: 6px 0; }
+    #help button {
+      margin-top: 10px;
+      padding: 7px 12px;
+      color: #14283d;
+      background: var(--accent);
+      border: 0;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    @media (max-height: 280px) {
+      header { flex-basis: 36px; padding-top: 3px; }
+      header h1 { font-size: 15px; }
+      .intro { padding-top: 3px; padding-bottom: 2px; }
+      .item { min-height: 27px; margin: 2px 0; }
+      footer { flex-basis: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>PORTAIL FR</h1>
+      <p>Vos services Internet essentiels</p>
+    </header>
+    <div class="intro">Choisissez un service avec les flèches, puis appuyez sur OK.</div>
+    <nav id="menu" aria-label="Services">
+      <a class="item" href="https://fr.wiktionary.org/wiki/Accueil"><span class="num">1</span><span><span class="label">DICOFR</span><span class="detail">Dictionnaire français</span></span></a>
+      <a class="item" href="https://leconjugueur.lefigaro.fr/"><span class="num">2</span><span><span class="label">CONJUG</span><span class="detail">Conjugaison française</span></span></a>
+      <a class="item" href="https://www.almaany.com/fr/dict/ar-fr/"><span class="num">3</span><span><span class="label">TRADUC</span><span class="detail">Arabe – français</span></span></a>
+      <a class="item" href="https://www.aps.dz/"><span class="num">4</span><span><span class="label">ACTUAL</span><span class="detail">Actualités algériennes</span></span></a>
+      <a class="item" href="https://www.meteoblue.com/"><span class="num">5</span><span><span class="label">METEO</span><span class="detail">Prévisions météo</span></span></a>
+      <a class="item" href="https://fr.m.wikipedia.org/"><span class="num">6</span><span><span class="label">WIKI</span><span class="detail">Encyclopédie Wikipédia</span></span></a>
+      <a class="item" href="https://lite.duckduckgo.com/lite/"><span class="num">7</span><span><span class="label">RECHERCHE</span><span class="detail">Moteur de recherche léger</span></span></a>
+    </nav>
+    <footer><span><span class="key">↑ ↓</span> Naviguer · <span class="key">OK</span> Ouvrir</span><span><span class="key">LSK</span> Aide</span></footer>
+  </div>
+  <section id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <h2 id="helpTitle">Aide PORTAIL FR</h2>
+    <p><strong>Flèches haut/bas :</strong> choisir un service.</p>
+    <p><strong>OK / Entrée :</strong> ouvrir le service sélectionné.</p>
+    <p><strong>Touches 1 à 7 :</strong> ouvrir directement un service.</p>
+    <p><strong>Retour (RSK) :</strong> revenir au portail depuis un site.</p>
+    <p>Les services nécessitent une connexion Internet.</p>
+    <button id="closeHelp" type="button">Fermer</button>
+  </section>
+  <script>
+    (function () {
+      var menu = document.getElementById('menu');
+      var items = Array.prototype.slice.call(menu.querySelectorAll('a'));
+      var help = document.getElementById('help');
+      var closeHelp = document.getElementById('closeHelp');
+      var current = 0;
+
+      function focusItem(index) {
+        current = (index + items.length) % items.length;
+        items[current].focus();
+        items[current].scrollIntoView({ block: 'nearest' });
+      }
+
+      function showHelp() {
+        help.style.display = 'block';
+        closeHelp.focus();
+      }
+
+      function hideHelp() {
+        help.style.display = 'none';
+        focusItem(current);
+      }
+
+      items.forEach(function (item, index) {
+        item.addEventListener('focus', function () { current = index; });
+      });
+      closeHelp.addEventListener('click', hideHelp);
+
+      document.addEventListener('keydown', function (event) {
+        if (help.style.display === 'block') {
+          if (event.key === 'Escape' || event.key === 'Backspace') {
+            event.preventDefault();
+            hideHelp();
+          }
+          return;
+        }
+        if (event.key === 'ArrowDown') {
+          event.preventDefault();
+          focusItem(current + 1);
+        } else if (event.key === 'ArrowUp') {
+          event.preventDefault();
+          focusItem(current - 1);
+        } else if (/^[1-7]$/.test(event.key)) {
+          event.preventDefault();
+          var index = Number(event.key) - 1;
+          focusItem(index);
+          items[index].click();
+        } else if (event.key === 'Escape') {
+          event.preventDefault();
+          showHelp();
+        }
+      });
+
+      focusItem(0);
+    }());
+  </script>
+</body>
+</html>
